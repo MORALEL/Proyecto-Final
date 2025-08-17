@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de búsqueda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Resultados para "{{ query }}"</h1>
+    </header>
+
+    <div class="container">
+        {% if movies %}
+            {% for movie in movies %}
+                <div class="card">
+                    https://image.tmdb.org/t/p/w500{{ movie.poster_path }}
+                    <h2>{{ movie.title }}</h2>
+                    <p>{{ movie.release_date }}</p>
+                    <a href="/movie/{{ movie.id }}">Ver detalles</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center;">No se encontraron resultados.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

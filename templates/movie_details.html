@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        html,body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        .details-container {
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            padding: 40px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .poster {
+            flex: 1;
+        }
+
+        .poster img {
+           
+            width: 100%;
+            border-radius: 5px;
+            margin: auto;
+            display: block;
+
+        }
+
+        .info {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .info p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .info .genres {
+            font-style: italic;
+            color: #fffcfc;
+        }
+
+        a {
+            color: #e50914;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+   </style>
+</head>
+<body>
+    <header style="display: flex; align-items: center; padding: 10px;">
+        <a href="/" style="text-decoration: none; color: #d41016; font-size: 2em; font-weight: bold; margin-right: auto;">
+            Pelix
+        </a>
+        <h1 style="margin: 0 auto;">{{ movie.title }}</h1>
+    </header>
+
+    <div class="details-container">
+        <div class="poster">
+            <img src="{{ movie.get_full_poster_url() }}" alt="{{ movie.title }}">
+        </div>
+        <div class="info">
+            
+            <h2>Año: {{ movie.get_release_year() }}</h2>
+            <p>{{ movie.overview }}</p>
+            <p>Valoración: {{ "%.1f"|format(movie.vote_average) }} ⭐</p>
+            <p>Géneros: {{ movie.genres | join(', ') }}</p>
+            <h3>Elenco Principal</h3>
+            <ul>
+                {% for actor in movie.cast[:5] %}
+                <li>{{ actor.name }} como {{ actor.character }}</li>
+                {% endfor %}
+            </ul>
+
+            {% if movie.reviews %}
+                <h2>Comentarios de usuarios</h2>
+                {% for review in movie.reviews %}
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>{{ review.author }}</strong></p>
+                        <p>{{ review.content }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No hay comentarios disponibles.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
